@@ -2,8 +2,8 @@
 /**
  * Write a description of class Statistiky here.
  * 
- * @author (your name) 
- * @version (a version number or a date)
+ * @author (simon) 
+ * @version (1,0)
  */
 public class Statistiky {
     /**
