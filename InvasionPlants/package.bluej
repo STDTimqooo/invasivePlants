@@ -1,4 +1,7 @@
 #BlueJ package file
+dependency1.from=HraciaPlocha
+dependency1.to=Policko
+dependency1.type=UsesDependency
 editor.fx.0.height=1039
 editor.fx.0.width=974
 editor.fx.0.x=953
@@ -13,7 +16,7 @@ package.editor.x=0
 package.editor.y=0
 package.frame.height=523
 package.frame.width=974
-package.numDependencies=0
+package.numDependencies=1
 package.numTargets=3
 package.showExtends=true
 package.showUses=true
