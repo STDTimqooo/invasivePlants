@@ -1,70 +1,63 @@
 import fri.shapesge.*;
 
 public class Policko {
-    // Konštanty presne podľa UML
     public static final int POVODNA = 0;
     public static final int INVAZNA = 1;
     public static final int CESTA = 2;
 
-    // Veľkosť jedného políčka v pixeloch (dohodni si s autorom HraciaPlocha)
-    private static final int VELKOST = 20;
-
+    private Stvorec stvorec;
     private int stav;
     private int pociatocnyStav;
-    private int buduciStav;
-    private Stvorec stvorec;
+    private int novyStav;
 
     public Policko(int x, int y, int stav) {
         this.stav = stav;
         this.pociatocnyStav = stav;
-        this.buduciStav = stav;
+        this.novyStav = stav;
 
-        // Vytvorenie a umiestnenie štvorca (x, y berieme ako indexy v mriežke 0..19)
         this.stvorec = new Stvorec();
-        this.stvorec.zmenStranu(VELKOST - 1); // -1 px urobí jemnú mriežku medzi políčkami
-        this.stvorec.posunVodorovne(x * VELKOST);
-        this.stvorec.posunZvisle(y * VELKOST);
+        this.stvorec.zmenStranu(19); // štvorec 20x20 s 1px medzerou (overte si rozmer v tíme)
+        this.stvorec.posunVodorovne(x);
+        this.stvorec.posunZvisle(y);
         
-        this.aktualizujFarbu();
+        this.prekresli();
         this.stvorec.zobraz();
     }
 
     public void nastavPociatocny(int stav) {
         this.pociatocnyStav = stav;
         this.stav = stav;
-        this.buduciStav = stav;
-        this.aktualizujFarbu();
+        this.novyStav = stav;
+        this.prekresli();
     }
 
     public void reset() {
         this.stav = this.pociatocnyStav;
-        this.buduciStav = this.pociatocnyStav;
-        this.aktualizujFarbu();
+        this.novyStav = this.pociatocnyStav;
+        this.prekresli();
     }
 
     public void pripravKrok(int invazne, int cesty) {
-        // Cesta ani už invázna rastlina sa v ďalšom kroku nemenia
-        if (this.stav == CESTA || this.stav == INVAZNA) {
-            this.buduciStav = this.stav;
-            return;
-        }
-
-        // Tu je stav == POVODNA. Uprav podmienku presne podľa vášho zadania:
-        // (Napr. ak sú pri ceste, šíri sa rýchlejšie alebo stačí menej inváznych susedov)
-        if (cesty > 0 && invazne >= 1) {
-            this.buduciStav = INVAZNA;
-        } else if (invazne >= 2) {
-            this.buduciStav = INVAZNA;
-        } else {
-            this.buduciStav = POVODNA;
+        if (this.stav == CESTA) {
+            this.novyStav = CESTA;
+        } else if (this.stav == POVODNA) {
+            if (invazne + cesty >= 4) {
+                this.novyStav = INVAZNA;
+            } else {
+                this.novyStav = POVODNA;
+            }
+        } else if (this.stav == INVAZNA) {
+            if (invazne + cesty <= 1) {
+                this.novyStav = POVODNA;
+            } else {
+                this.novyStav = INVAZNA;
+            }
         }
     }
 
     public void vykonajKrok() {
-        if (this.stav != this.buduciStav) {
-            this.stav = this.buduciStav;
-            this.aktualizujFarbu();
-        }
+        this.stav = this.novyStav;
+        this.prekresli();
     }
 
     public boolean jeInvazne() {
@@ -75,17 +68,13 @@ public class Policko {
         return this.stav == CESTA;
     }
 
-    private void aktualizujFarbu() {
-        switch (this.stav) {
-            case POVODNA:
-                this.stvorec.zmenFarbu("green");
-                break;
-            case INVAZNA:
-                this.stvorec.zmenFarbu("magenta"); // alebo "red" / "purple"
-                break;
-            case CESTA:
-                this.stvorec.zmenFarbu("gray"); // alebo "yellow" / "brown"
-                break;
+    private void prekresli() {
+        if (this.stav == POVODNA) {
+            this.stvorec.zmenFarbu("green");
+        } else if (this.stav == INVAZNA) {
+            this.stvorec.zmenFarbu("red");
+        } else if (this.stav == CESTA) {
+            this.stvorec.zmenFarbu("gray");
         }
     }
 }
