@@ -10,15 +10,16 @@ public class Policko {
     private int pociatocnyStav;
     private int novyStav;
 
-    public Policko(int x, int y, int stav) {
+public Policko(int x, int y, int stav) {
         this.stav = stav;
         this.pociatocnyStav = stav;
         this.novyStav = stav;
 
         this.stvorec = new Stvorec();
-        this.stvorec.zmenStranu(19); // štvorec 20x20 s 1px medzerou (overte si rozmer v tíme)
-        this.stvorec.posunVodorovne(x);
-        this.stvorec.posunZvisle(y);
+        this.stvorec.zmenStranu(19);
+
+        this.stvorec.posunVodorovne(-60 + x);
+        this.stvorec.posunZvisle(-50 + y);
         
         this.prekresli();
         this.stvorec.zobraz();
@@ -74,7 +75,7 @@ public class Policko {
         } else if (this.stav == INVAZNA) {
             this.stvorec.zmenFarbu("red");
         } else if (this.stav == CESTA) {
-            this.stvorec.zmenFarbu("gray");
+            this.stvorec.zmenFarbu("grey");
         }
     }
 }

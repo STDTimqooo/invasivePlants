@@ -1,8 +1,5 @@
 import java.util.Random;
 
-/**
- * Hracia plocha: mriezka 20 x 20 policok a logika jedneho kroku simulacie.
- */
 public class HraciaPlocha {
     private static final int ROZMER = 20;           // pocet riadkov aj stlpcov
     private static final double HUSTOTA = 0.2;      // sanca, ze policko je na zaciatku invazne
@@ -13,7 +10,7 @@ public class HraciaPlocha {
 
     public HraciaPlocha() {
         this.policka = new Policko[ROZMER][ROZMER];
-        // vytvorime vsetky policka (zatial vsetky povodne)
+
         for (int riadok = 0; riadok < ROZMER; riadok++) {
             for (int stlpec = 0; stlpec < ROZMER; stlpec++) {
                 int x = stlpec * VELKOST_POLICKA;
@@ -30,7 +27,6 @@ public class HraciaPlocha {
     public void novaMapa() {
         Random nahoda = new Random();
 
-        // invazne a povodne policka
         for (int riadok = 0; riadok < ROZMER; riadok++) {
             for (int stlpec = 0; stlpec < ROZMER; stlpec++) {
                 if (nahoda.nextDouble() < HUSTOTA) {
@@ -41,13 +37,11 @@ public class HraciaPlocha {
             }
         }
 
-        // jedna vodorovna cesta (nahodny riadok, nie uplne pri okraji)
         int cestaRiadok = 3 + nahoda.nextInt(ROZMER - 6);
         for (int stlpec = 0; stlpec < ROZMER; stlpec++) {
             this.policka[cestaRiadok][stlpec].nastavPociatocny(Policko.CESTA);
         }
 
-        // jedna zvisla cesta (nahodny stlpec)
         int cestaStlpec = 3 + nahoda.nextInt(ROZMER - 6);
         for (int riadok = 0; riadok < ROZMER; riadok++) {
             this.policka[riadok][cestaStlpec].nastavPociatocny(Policko.CESTA);
@@ -56,9 +50,6 @@ public class HraciaPlocha {
         this.cisloKroku = 0;
     }
 
-    /**
-     * Vrati vsetky policka na zaciatocny stav tej istej mapy.
-     */
     public void reset() {
         for (int riadok = 0; riadok < ROZMER; riadok++) {
             for (int stlpec = 0; stlpec < ROZMER; stlpec++) {
@@ -68,11 +59,7 @@ public class HraciaPlocha {
         this.cisloKroku = 0;
     }
 
-    /**
-     * Jeden krok simulacie. Zmeny sa robia naraz, preto ma dve fazy.
-     */
     public void dalsiKrok() {
-        // 1. faza: kazde policko si len pripravi novy stav
         for (int riadok = 0; riadok < ROZMER; riadok++) {
             for (int stlpec = 0; stlpec < ROZMER; stlpec++) {
                 int invazne = this.spocitajSusedov(riadok, stlpec, false);
@@ -81,7 +68,6 @@ public class HraciaPlocha {
             }
         }
 
-        // 2. faza: vsetky policka naraz prepisu stav
         for (int riadok = 0; riadok < ROZMER; riadok++) {
             for (int stlpec = 0; stlpec < ROZMER; stlpec++) {
                 this.policka[riadok][stlpec].vykonajKrok();
@@ -123,10 +109,6 @@ public class HraciaPlocha {
         return ROZMER * ROZMER;
     }
 
-    /**
-     * Spocita susedov policka na riadku r a stlpci s (najviac 8).
-     * hladamCestu == true pocita cesty, false pocita invazne policka.
-     */
     private int spocitajSusedov(int r, int s, boolean hladamCestu) {
         int pocet = 0;
         for (int dr = -1; dr <= 1; dr++) {
