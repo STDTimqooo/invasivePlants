@@ -10,7 +10,7 @@ public class HraciaPlocha {
 
     public HraciaPlocha() {
         this.policka = new Policko[ROZMER][ROZMER];
-
+        
         for (int riadok = 0; riadok < ROZMER; riadok++) {
             for (int stlpec = 0; stlpec < ROZMER; stlpec++) {
                 int x = stlpec * VELKOST_POLICKA;
@@ -21,12 +21,10 @@ public class HraciaPlocha {
         this.novaMapa();
     }
 
-    /**
-     * Nahodne nastavi zaciatocny stav vsetkych policok a prida cesty.
-     */
     public void novaMapa() {
         Random nahoda = new Random();
 
+        // invazne a povodne policka
         for (int riadok = 0; riadok < ROZMER; riadok++) {
             for (int stlpec = 0; stlpec < ROZMER; stlpec++) {
                 if (nahoda.nextDouble() < HUSTOTA) {
@@ -50,6 +48,9 @@ public class HraciaPlocha {
         this.cisloKroku = 0;
     }
 
+    /**
+     * Vrati vsetky policka na zaciatocny stav tej istej mapy.
+     */
     public void reset() {
         for (int riadok = 0; riadok < ROZMER; riadok++) {
             for (int stlpec = 0; stlpec < ROZMER; stlpec++) {
@@ -59,7 +60,11 @@ public class HraciaPlocha {
         this.cisloKroku = 0;
     }
 
+    /**
+     * Jeden krok simulacie. Zmeny sa robia naraz, preto ma dve fazy.
+     */
     public void dalsiKrok() {
+
         for (int riadok = 0; riadok < ROZMER; riadok++) {
             for (int stlpec = 0; stlpec < ROZMER; stlpec++) {
                 int invazne = this.spocitajSusedov(riadok, stlpec, false);
